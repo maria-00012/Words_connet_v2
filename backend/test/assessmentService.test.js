@@ -44,7 +44,7 @@ test('assessment evaluates only submitted work, records closed-window zeros, com
   } });
   const answer = (questionId, option) => quiz.submitAnswer(sessionId, first.id, { questionId, option, idempotencyKey: randomUUID() });
   quiz.setState(sessionId, { open: true });
-  answer('meaning-keeper', 'B'); answer('synonym-trap', 'A'); answer('structure-switch', 'C');
+  answer('meaning-keeper', 'A'); answer('synonym-trap', 'A'); answer('structure-switch', 'C');
   const snapshot = await assessment.evaluateAll(sessionId);
   assert.equal(calls, 1);
   assert.equal(snapshot.status, 'complete');

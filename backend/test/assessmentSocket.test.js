@@ -67,7 +67,7 @@ test('teacher evaluates, corrects, and publishes; student receives only own resu
   await emitAck(teacher, 'remix:gate', { exercise: 'academic-transfer', open: true });
   await emitAck(teacher, 'remix:gate', { exercise: 'academic-transfer', open: false });
   await emitAck(teacher, 'quiz:state', { open: true });
-  await emitAck(student, 'quiz:submit', { questionId: 'meaning-keeper', option: 'B', idempotencyKey: randomUUID() });
+  await emitAck(student, 'quiz:submit', { questionId: 'meaning-keeper', option: 'A', idempotencyKey: randomUUID() });
   await emitAck(teacher, 'quiz:state', { open: false });
 
   const completed = waitMatch(teacher, 'assessment:snapshot', (snapshot) => snapshot.status === 'complete');

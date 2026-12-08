@@ -4,18 +4,18 @@ import { SessionError } from './sessionManager.js';
 const QUESTIONS = [
   {
     id: 'meaning-keeper',
-    correctOption: 'B',
-    explanation: 'Meaning secured! Both communication skills and social connections remain.',
+    correctOption: 'A',
+    explanation: 'Meaning secured! Both sentences express having an intended course of action.',
   },
   {
     id: 'synonym-trap',
     correctOption: 'A',
-    explanation: "Trap spotted! Only words changed ('enables' → 'allows', 'develop' → 'improve'); the sentence pattern is the same.",
+    explanation: "Trap spotted! 'Plan' changes to 'strategy' while the sentence structure stays almost the same.",
   },
   {
     id: 'structure-switch',
     correctOption: 'C',
-    explanation: "Excellent transformation! The 'By getting involved...' opening changes the structure while keeping both ideas.",
+    explanation: 'Excellent transformation! The sentence structure changes while preserving the idea of having a plan.',
   },
 ];
 

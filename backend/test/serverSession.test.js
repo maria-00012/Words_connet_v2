@@ -399,25 +399,25 @@ test('Pit Stop quiz gates, immutable answers, teacher status, and post-close rev
   assert.equal('correctOption' in opened, false);
   assert.deepEqual(await emitAck(student, 'quiz:state', { open: false }), { ok: false, error: 'NOT_AUTHORIZED' });
   assert.deepEqual(await emitAck(teacher, 'quiz:submit', {
-    questionId: 'meaning-keeper', option: 'B', idempotencyKey: crypto.randomUUID(),
+    questionId: 'meaning-keeper', option: 'A', idempotencyKey: crypto.randomUUID(),
   }), { ok: false, error: 'NOT_AUTHORIZED' });
 
   const answerStatus = waitForEventMatch(teacher, 'quiz:submission-status', (status) => status.totalAnswers === 1);
   const accepted = await emitAck(student, 'quiz:submit', {
-    questionId: 'meaning-keeper', option: 'B', idempotencyKey: crypto.randomUUID(),
+    questionId: 'meaning-keeper', option: 'A', idempotencyKey: crypto.randomUUID(),
   });
   assert.equal(accepted.ok, true);
-  assert.equal(accepted.answer.option, 'B');
+  assert.equal(accepted.answer.option, 'A');
   const teacherStatus = await answerStatus;
   assert.deepEqual(teacherStatus.participants[0].questionIds, ['meaning-keeper']);
   assert.equal(JSON.stringify(teacherStatus).includes('correctOption'), false);
 
   const retry = await emitAck(student, 'quiz:submit', {
-    questionId: 'meaning-keeper', option: 'A', idempotencyKey: crypto.randomUUID(),
+    questionId: 'meaning-keeper', option: 'B', idempotencyKey: crypto.randomUUID(),
   });
   assert.equal(retry.ok, true);
   assert.equal(retry.duplicate, true);
-  assert.equal(retry.answer.option, 'B');
+  assert.equal(retry.answer.option, 'A');
   assert.equal(server.sessionManager.getSession(sessionId).quiz.answers.size, 1);
 
   const revealWhileOpen = await emitAck(teacher, 'quiz:state', { open: true, reveal: true });
@@ -434,8 +434,8 @@ test('Pit Stop quiz gates, immutable answers, teacher status, and post-close rev
   const revealedStudentStatus = waitForEventMatch(student, 'quiz:answer-statuses', (snapshot) => snapshot.revealed);
   const reveal = await emitAck(teacher, 'quiz:state', { open: false, reveal: true });
   assert.equal(reveal.ok, true);
-  assert.deepEqual((await revealEvent).map((item) => item.correctOption), ['B', 'A', 'C']);
+  assert.deepEqual((await revealEvent).map((item) => item.correctOption), ['A', 'A', 'C']);
   assert.equal((await revealedStudentStatus).score, 1);
-  assert.equal(reveal.reveal[1].explanation, "Trap spotted! Only words changed ('enables' → 'allows', 'develop' → 'improve'); the sentence pattern is the same.");
+  assert.equal(reveal.reveal[1].explanation, "Trap spotted! 'Plan' changes to 'strategy' while the sentence structure stays almost the same.");
   assert.deepEqual(await emitAck(teacher, 'quiz:state', { open: true }), { ok: false, error: 'QUIZ_ALREADY_REVEALED' });
 });

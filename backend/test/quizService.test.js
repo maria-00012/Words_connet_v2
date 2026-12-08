@@ -56,11 +56,11 @@ test('quiz closes before reveal, reveals exact key and explanations, and cannot 
   const { sessionManager, sessionId, participant, quizService } = createQuiz();
   sessionManager.startWorkshop(sessionId);
   assert.throws(() => quizService.submitAnswer(sessionId, participant.id, {
-    questionId: 'meaning-keeper', option: 'B', idempotencyKey: randomUUID(),
+    questionId: 'meaning-keeper', option: 'A', idempotencyKey: randomUUID(),
   }), { code: 'QUIZ_CLOSED' });
   quizService.setState(sessionId, { open: true });
   quizService.submitAnswer(sessionId, participant.id, {
-    questionId: 'meaning-keeper', option: 'B', idempotencyKey: randomUUID(),
+    questionId: 'meaning-keeper', option: 'A', idempotencyKey: randomUUID(),
   });
   assert.throws(() => quizService.setState(sessionId, { open: true, reveal: true }), { code: 'QUIZ_MUST_BE_CLOSED' });
   assert.throws(() => quizService.setState(sessionId, { open: false, reveal: true }), { code: 'QUIZ_MUST_BE_CLOSED' });
@@ -73,9 +73,9 @@ test('quiz closes before reveal, reveals exact key and explanations, and cannot 
   assert.equal(snapshot.revealed, true);
   assert.equal(snapshot.score, 1);
   assert.deepEqual(snapshot.reveal.map(({ questionId, correctOption }) => [questionId, correctOption]), [
-    ['meaning-keeper', 'B'], ['synonym-trap', 'A'], ['structure-switch', 'C'],
+    ['meaning-keeper', 'A'], ['synonym-trap', 'A'], ['structure-switch', 'C'],
   ]);
-  assert.equal(snapshot.reveal[0].explanation, 'Meaning secured! Both communication skills and social connections remain.');
+  assert.equal(snapshot.reveal[0].explanation, 'Meaning secured! Both sentences express having an intended course of action.');
   assert.throws(() => quizService.setState(sessionId, { open: true }), { code: 'QUIZ_ALREADY_REVEALED' });
 });
 
@@ -84,7 +84,7 @@ test('quiz score awards one point per correct answer up to three', () => {
   sessionManager.startWorkshop(sessionId);
   quizService.setState(sessionId, { open: true });
   for (const [questionId, option] of [
-    ['meaning-keeper', 'B'],
+    ['meaning-keeper', 'A'],
     ['synonym-trap', 'A'],
     ['structure-switch', 'C'],
   ]) {
