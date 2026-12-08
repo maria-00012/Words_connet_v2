@@ -22,7 +22,7 @@ function setup({ fetchImpl, apiKey = 'test-key', attempts = 2 } = {}) {
   remix.submit(sessionId, first.id, { exercise: 'message-remix', text: 'Kindness helps our class feel welcoming.', idempotencyKey: randomUUID() });
   remix.setGate(sessionId, 'message-remix', false);
   remix.setGate(sessionId, 'academic-transfer', true);
-  remix.submit(sessionId, first.id, { exercise: 'academic-transfer', text: 'Extracurricular activities support students social growth.', idempotencyKey: randomUUID() });
+  remix.submit(sessionId, first.id, { exercise: 'academic-transfer', text: 'Learning helps people access many possibilities.', idempotencyKey: randomUUID() });
   remix.setGate(sessionId, 'academic-transfer', false);
   const assessment = new AssessmentService(manager, remix, quiz, { fetchImpl, apiKey, attempts });
   return { manager, sessionId, first, second, remix, quiz, assessment };
@@ -40,7 +40,10 @@ test('assessment evaluates only submitted work, records closed-window zeros, com
     calls += 1;
     const body = JSON.parse(options.body);
     assert.equal(body.model, 'openai/gpt-oss-20b');
-    return { ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify(validResponse(JSON.parse(body.messages[1].content).submissions)) } }] }) };
+    const submittedData = JSON.parse(body.messages[1].content);
+    assert.equal(submittedData.submissions.find((item) => item.exercise === 'academic-transfer')?.sourceText, 'Education opens the door to endless opportunities.');
+    assert.equal(submittedData.submissions.find((item) => item.exercise === 'message-remix')?.sourceText, 'Your kindness makes our class a more welcoming place, and your positive attitude encourages everyone.');
+    return { ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify(validResponse(submittedData.submissions)) } }] }) };
   } });
   const answer = (questionId, option) => quiz.submitAnswer(sessionId, first.id, { questionId, option, idempotencyKey: randomUUID() });
   quiz.setState(sessionId, { open: true });

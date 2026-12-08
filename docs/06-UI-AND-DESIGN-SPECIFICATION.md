@@ -60,7 +60,7 @@ Implemented: the exact mission briefing appears before the three fixed question 
 
 ### Stage 4 — Remix Studio
 
-Implemented: two responsive exercises with distinct sources and response areas. Message Remix displays the same teacher-selected visible student Wall message or exact fallback for all students. Selection may change before the exercise first opens and is fixed once opened. Academic Transfer always displays exactly: “Regular participation in extracurricular activities can improve university students' social skills and contribute to their personal development.” Each exercise has a separate gate, immutable student submission, confirmation, and teacher submission count. Teacher controls below the activity list available Wall messages, select the fallback/source, and independently open/close both exercises. Preview uses local sample messages, gates, and responses only; no grading is performed in this stage.
+Implemented: two responsive exercises with distinct sources and response areas. Message Remix displays the same teacher-selected visible student Wall message or exact fallback for all students. Selection may change before the exercise first opens and is fixed once opened. Academic Transfer always displays exactly: “Education opens the door to endless opportunities.” Each exercise has a separate gate, immutable student submission, confirmation, and teacher submission count. Teacher controls below the activity list available Wall messages, select the fallback/source, and independently open/close both exercises. Preview uses local sample messages, gates, and responses only; no grading is performed in this stage.
 
 ### Stage 5 — Assessment
 

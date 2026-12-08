@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { SessionError } from './sessionManager.js';
 import { WALL_FALLBACK_TEXT } from './wallService.js';
 
-export const ACADEMIC_TRANSFER_SOURCE = "Regular participation in extracurricular activities can improve university students' social skills and contribute to their personal development.";
+export const ACADEMIC_TRANSFER_SOURCE = 'Education opens the door to endless opportunities.';
 export const REMIX_EXERCISES = ['message-remix', 'academic-transfer'];
 
 function requireActive(session) {

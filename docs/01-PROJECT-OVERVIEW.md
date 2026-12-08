@@ -46,7 +46,7 @@ The teacher may open a fully isolated preview to demonstrate the student experie
 8. **Session controls:** create/open session, control joining and activities, progress/pause/resume stages, close assessment activities, publish, export, end, and explicitly choose whether to clear data.
 9. **Preview:** complete isolated demo identity/data path, visibly labeled, with no real participant, submission, Groq call, score, or leaderboard effect.
 
-The Wall fallback is exactly: “Your kindness makes our class a more welcoming place, and your positive attitude encourages everyone.” The Academic Transfer source is exactly: “Regular participation in extracurricular activities can improve university students' social skills and contribute to their personal development.”
+The Wall fallback is exactly: “Your kindness makes our class a more welcoming place, and your positive attitude encourages everyone.” The Academic Transfer source is exactly: “Education opens the door to endless opportunities.”
 
 ## Important design decisions
 

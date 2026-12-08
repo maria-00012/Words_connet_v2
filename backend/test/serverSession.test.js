@@ -354,7 +354,7 @@ test('Wall auto-publishes and deletes anonymously; Remix sources and independent
   assert.equal((await messageRemixCount).messageRemix.submitted, 1);
   assert.equal((await academicTransferCount).academicTransfer.submitted, 1);
   assert.equal(messageAnswer.submission.sourceText, WALL_FALLBACK_TEXT);
-  assert.equal(academicAnswer.submission.sourceText, "Regular participation in extracurricular activities can improve university students' social skills and contribute to their personal development.");
+  assert.equal(academicAnswer.submission.sourceText, 'Education opens the door to endless opportunities.');
   assert.notEqual(messageAnswer.submission.id, academicAnswer.submission.id);
   assert.equal((await emitAck(student, 'remix:submit', { exercise: 'message-remix', text: 'Edited response.', idempotencyKey: crypto.randomUUID() })).error, 'SUBMISSION_ALREADY_EXISTS');
   assert.equal(server.remixService.getSnapshot(sessionId, { teacher: true }).messageRemix.submitted, 1);
