@@ -40,7 +40,8 @@ function WordUniverse({ mode, identity, session, sessionError, onStartLearning }
       </div>
       <div className="universe-welcome-card">
         <div className="universe-kicker"><span aria-hidden="true">✦</span> YOUR WORKSHOP STARTS HERE</div>
-        <h1 id="stage-title">Word Universe</h1>
+        <h1 id="stage-title">Paraphrasing Academic Texts</h1>
+        <p className="universe-focus-skill">Focused Skill: <strong>Writing</strong></p>
         <p className="universe-intro">Explore paraphrasing through interactive activities, new vocabulary, and sentence transformation. Keep the meaning, find another way to say it, and connect your ideas.</p>
         {preview ? <div className="universe-participant preview-participant"><span>DEMO</span><strong>Sample learner · 01</strong></div> : identity?.role === 'student' ? (
           <div className="universe-participant"><span>YOUR PARTICIPANT NUMBER</span><strong>{String(identity.participant?.displayNumber ?? 0).padStart(2, '0')}</strong></div>

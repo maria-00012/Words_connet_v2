@@ -854,6 +854,8 @@ select:focus-visible {
 .universe-kicker { display: flex; align-items: center; justify-content: center; gap: 8px; color: #8274b5; font-size: 11px; font-weight: 800; letter-spacing: .14em; }
 .universe-kicker span { color: #e8aa51; font-size: 16px; }
 .universe-welcome-card h1 { margin: 12px 0 0; color: #253758; font-size: clamp(38px, 6vw, 60px); font-weight: 800; letter-spacing: -.06em; line-height: 1.02; }
+.universe-focus-skill { margin: 11px 0 0; color: #354b6b; font-size: clamp(1rem, 1.8vw, 1.1rem); font-weight: 400; line-height: 1.4; }
+.universe-focus-skill strong { color: #153568; font-weight: 800; }
 .universe-intro { max-width: 490px; margin: 18px auto 0; color: #63708a; font-size: clamp(15px, 2vw, 17px); line-height: 1.65; }
 .universe-participant { display: flex; width: max-content; max-width: 100%; align-items: center; gap: 12px; margin: 22px auto 0; padding: 9px 14px; border: 1px solid #e5e8f2; border-radius: 999px; background: #f8f9fd; text-align: left; }
 .universe-participant > span { color: #8490a5; font-size: 9px; font-weight: 800; letter-spacing: .09em; }
@@ -1673,7 +1675,7 @@ input, textarea, select { max-width: 100%; }
 @media (max-width: 440px) {
   .universe-scene { padding: 5rem .65rem 4rem; }
   .universe-welcome-card { padding: 1.6rem 1rem; }
-  .universe-welcome-card h1 { font-size: clamp(2.35rem, 12vw, 3rem); }
+  .universe-welcome-card h1 { font-size: clamp(1.9rem, 9vw, 2.5rem); letter-spacing: -.04em; line-height: 1.08; }
   .universe-footer { right: .7rem; left: .7rem; font-size: .68rem; }
   .word-bubble { min-width: 4.5rem; min-height: 3.1rem; padding: .5rem .65rem; font-size: .82rem; }
   .paraphrase-bubble-field { padding-inline: .5rem; gap: .65rem; }
